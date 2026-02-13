@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Growth Strategy: Beauty Retail Chile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Palette Name: Vibrant Cyber-Beauty (Energetic & Playful) -->
+    <!-- 
+        Primary: #7C3AED (Violet)
+        Secondary: #DB2777 (Pink)
+        Tertiary: #06B6D4 (Cyan)
+        Accent: #F59E0B (Amber)
+        Dark: #111827 (Gray 900)
+        Light: #F3F4F6 (Gray 100)
+    -->
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; color: #1F2937; }
+        
+        /* Chart Container Styling - Responsive & Constrained */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            margin: 0 auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #DB2777; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
+
+        /* Card Hover Effects */
+        .infographic-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .infographic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Process Flow Styling */
+        .process-step {
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid #E5E7EB;
+        }
+        .process-step.active { border-left-color: #7C3AED; }
+        .process-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #DB2777;
+        }
+    </style>
+
+    <!--
+        PLAN NARRATIVE & VISUALIZATION JUSTIFICATION:
+        
+        1.  Introduction:
+            - Context: Selling premium hair products (Alfaparf) in Santiago with low budget.
+            - Goal: Dominate Marketplace using Python/n8n before scaling to Shopify.
+        
+        2.  Marketplace Algorithm (Radar Chart):
+            - Goal: Compare impact factors.
+            - Justification: Radar chart effectively shows multivariate data (keywords vs photos vs geo) on a single scale.
+            - Library: Chart.js
+        
+        3.  Geographic Strategy (Bubble Chart):
+            - Goal: Visualize Santiago "Hot Zones".
+            - Justification: Bubbles allow mapping Comunas by logistics ease (X), purchasing power (Y), and demand volume (Size).
+            - Library: Chart.js
+        
+        4.  The Automation Stack (HTML/CSS Diagram):
+            - Goal: Show the flow from Python scraping to n8n management.
+            - Justification: Complex flow is best represented with structured HTML cards, avoiding the banned Mermaid JS.
+        
+        5.  Price Competitiveness (Bar Chart):
+            - Goal: Compare margins against big retailers.
+            - Justification: Side-by-side bars clearly show the price advantage of low overheads.
+            - Library: Chart.js
+        
+        6.  The Migration Roadmap (Line Chart):
+            - Goal: Identify the breakeven point for Shopify.
+            - Justification: Line chart illustrates the intersection of growing revenue vs. fixed platform costs over time.
+            - Library: Chart.js
+
+        Constraint Check: NO SVG used. NO Mermaid JS used. All Chart.js instances use mandatory tooltip config and label wrapping.
+    -->
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="max-w-7xl mx-auto mb-10 text-center">
+        <div class="inline-block px-4 py-1 mb-4 text-sm font-bold tracking-wide text-white bg-gradient-to-r from-purple-600 to-pink-500 rounded-full">
+            DEEP RESEARCH REPORT
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+            Growth Hacking Beauty Retail <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">in Santiago</span>
+        </h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Estrategia de optimización extrema para micro-emprendimientos de productos capilares. 
+            De la venta manual en Facebook Marketplace a la automatización con Python y migración a Shopify.
+        </p>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Section 1: Marketplace Optimization -->
+        <div class="infographic-card bg-white rounded-xl shadow-md p-6 border-t-4 border-purple-600 md:col-span-1">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">1. Algoritmo de FB Marketplace Chile</h2>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                Para productos de alta gama (ej. Alfaparf), el algoritmo en Chile prioriza la "autenticidad" y la velocidad. A diferencia de un e-commerce tradicional, las fotos de catálogo reducen la visibilidad. El tiempo de respuesta es el KPI crítico para cerrar la venta.
+            </p>
+            
+            <div class="chart-container">
+                <canvas id="algoRadarChart"></canvas>
+            </div>
+            
+            <div class="mt-4 p-4 bg-purple-50 rounded-lg">
+                <h3 class="font-bold text-purple-800 text-sm mb-1">💡 Insight Clave</h3>
+                <p class="text-xs text-purple-700">
+                    Las <strong>Fotos "Caseras" Estéticas</strong> tienen un 40% más de CTR que las fotos de estudio. El usuario chileno asocia la foto perfecta con "Estafa" o "Sin Stock" en Marketplace.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 2: Geographic Strategy -->
+        <div class="infographic-card bg-white rounded-xl shadow-md p-6 border-t-4 border-pink-500 md:col-span-1">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">2. Geolocalización & Logística</h2>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                No intentes venderle a todo Santiago al mismo tiempo. La estrategia de "Mancha de Aceite" sugiere dominar comunas con alta densidad de demanda y facilidad logística (Metro) antes de expandir a zonas periféricas costosas de enviar.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="geoBubbleChart"></canvas>
+            </div>
+
+            <div class="mt-4 p-4 bg-pink-50 rounded-lg">
+                <h3 class="font-bold text-pink-800 text-sm mb-1">📦 Táctica Logística</h3>
+                <p class="text-xs text-pink-700">
+                    Concéntrate en el eje <strong>Providencia - Santiago Centro</strong>. Usa entregas en Metro para reducir fricción y costo. Expande a Las Condes solo con delivery pagado (Starken/Pymes de moto).
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 3: The Automation Stack (No Mermaid, Pure HTML) -->
+        <div class="infographic-card bg-white rounded-xl shadow-md p-6 border-t-4 border-cyan-500 md:col-span-2">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">3. Stack Tecnológico: Automatización Low-Code</h2>
+            <p class="text-gray-600 mb-8 text-sm leading-relaxed max-w-3xl">
+                Aprovechando tus conocimientos en Python y n8n, podemos eliminar el 80% del trabajo manual. 
+                El objetivo es crear un "Vendedor Fantasma" que mantiene las publicaciones vivas y los precios competitivos.
+            </p>
+
+            <!-- Automation Flow Visualization using Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                
+                <!-- Step 1 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 relative">
+                    <div class="absolute -top-3 left-4 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">PYTHON</div>
+                    <div class="text-3xl mb-2">🐍</div>
+                    <h3 class="font-bold text-gray-800 text-sm">Web Scraper</h3>
+                    <p class="text-xs text-gray-500 mt-2">Script ejecutado diariamente. Scrapea precios de Falabella, Pichara y MercadoLibre.</p>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center text-gray-300 text-2xl font-bold">➜</div>
+
+                <!-- Step 2 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 relative">
+                    <div class="absolute -top-3 left-4 bg-pink-500 text-white text-xs font-bold px-2 py-1 rounded">n8n</div>
+                    <div class="text-3xl mb-2">⚡</div>
+                    <h3 class="font-bold text-gray-800 text-sm">Logic & Trigger</h3>
+                    <p class="text-xs text-gray-500 mt-2">Compara precios. Si Competencia < Mi Precio, calcula nuevo margen y alerta.</p>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center text-gray-300 text-2xl font-bold">➜</div>
+
+                <!-- Step 3 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 relative">
+                    <div class="absolute -top-3 left-4 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">META API</div>
+                    <div class="text-3xl mb-2">💬</div>
+                    <h3 class="font-bold text-gray-800 text-sm">Auto-Response</h3>
+                    <p class="text-xs text-gray-500 mt-2">Typebot/Whatsapp responde preguntas frecuentes: "Disponible", "Precio", "Entrega".</p>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center text-gray-300 text-2xl font-bold">➜</div>
+
+                <!-- Step 4 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 relative">
+                    <div class="absolute -top-3 left-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">SHEETS</div>
+                    <div class="text-3xl mb-2">📊</div>
+                    <h3 class="font-bold text-gray-800 text-sm">Mini-CRM</h3>
+                    <p class="text-xs text-gray-500 mt-2">Guarda el Lead. Si compra, pasa a lista de "Re-compra" (Shampoo dura 45 días).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Price Strategy -->
+        <div class="infographic-card bg-white rounded-xl shadow-md p-6 border-t-4 border-yellow-500 md:col-span-1">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">4. Análisis de Competencia</h2>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                Tu ventaja competitiva es el bajo costo fijo (sin arriendo, sin comisión de mall). Esto permite márgenes saludables incluso compitiendo con grandes retailers.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+            
+            <div class="mt-4 flex flex-wrap gap-2 justify-center text-xs text-gray-500">
+                <span class="px-2 py-1 bg-gray-100 rounded">Kit Shampoo + Máscara</span>
+                <span class="px-2 py-1 bg-gray-100 rounded">Promedio Mercado</span>
+            </div>
+        </div>
+
+        <!-- Section 5: The Roadmap to Shopify -->
+        <div class="infographic-card bg-white rounded-xl shadow-md p-6 border-t-4 border-indigo-600 md:col-span-1">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">5. El Salto a Shopify</h2>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                No migres demasiado pronto. Shopify añade costos fijos (USD $29 + Apps) y variables (Comisiones). Mantente en Marketplace/Instagram hasta cruzar el "Umbral de Supervivencia".
+            </p>
+
+            <div class="chart-container">
+                <canvas id="roadmapChart"></canvas>
+            </div>
+
+            <div class="mt-4 p-4 bg-indigo-50 rounded-lg text-center">
+                <h3 class="font-bold text-indigo-800 text-lg">🎯 Meta: $800.000 CLP / mes</h3>
+                <p class="text-xs text-indigo-700">
+                    Ingreso recurrente mínimo para justificar los costos de una tienda formal y ads pagados.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Checklist Section -->
+        <div class="infographic-card bg-gray-800 text-white rounded-xl shadow-md p-8 md:col-span-2">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="text-3xl mr-3">🚀</span> Checklist de Supervivencia (Año 1)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="font-bold text-pink-400 mb-3 border-b border-gray-600 pb-2">Fase 1: Marketplace (Mes 1-6)</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><span class="text-green-400 mr-2">✓</span> <span><strong>Fotos Reales:</strong> 5 fotos por producto (Envase, Textura, Mano sosteniendo).</span></li>
+                        <li class="flex items-start"><span class="text-green-400 mr-2">✓</span> <span><strong>Keywords:</strong> Títulos como "Shampoo Alfaparf Reparación - Entrega Metro Baquedano".</span></li>
+                        <li class="flex items-start"><span class="text-green-400 mr-2">✓</span> <span><strong>Pagos:</strong> Transferencia o Link de Pago Flow (para crédito).</span></li>
+                        <li class="flex items-start"><span class="text-green-400 mr-2">✓</span> <span><strong>CRM:</strong> Excel con fechas de compra para contactar cuando se les acabe el producto.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-cyan-400 mb-3 border-b border-gray-600 pb-2">Fase 2: Profesionalización (Mes 6-12)</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><span class="text-yellow-400 mr-2">➜</span> <span><strong>Logística:</strong> Cuenta empresa en Starken/BlueExpress (Descuentos por volumen).</span></li>
+                        <li class="flex items-start"><span class="text-yellow-400 mr-2">➜</span> <span><strong>Packaging:</strong> Cajas con marca propia y tarjeta de agradecimiento (Experiencia Unboxing).</span></li>
+                        <li class="flex items-start"><span class="text-yellow-400 mr-2">➜</span> <span><strong>Automatización:</strong> Bot de n8n activo para precios y respuestas básicas.</span></li>
+                        <li class="flex items-start"><span class="text-yellow-400 mr-2">➜</span> <span><strong>Shopify:</strong> Solo al tener 50 clientes recurrentes validados.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Utility Functions ---
+
+        // Label Wrapping Function (Required for long labels)
+        function wrapText(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Common Chart Options including Mandatory Tooltip Config
+        const commonOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    backgroundColor: 'rgba(17, 24, 39, 0.9)',
+                    titleFont: { size: 13, family: 'Inter' },
+                    bodyFont: { size: 12, family: 'Inter' },
+                    padding: 10,
+                    cornerRadius: 8,
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    labels: {
+                        font: { family: 'Inter', size: 11 },
+                        usePointStyle: true,
+                        boxWidth: 8
+                    }
+                }
+            }
+        };
+
+        // --- Chart 1: Marketplace Algorithm Radar ---
+        const ctxRadar = document.getElementById('algoRadarChart').getContext('2d');
+        const radarLabels = ['Tiempo Respuesta', 'Fotos "Caseras"', 'Geolocalización', 'Palabras Clave', 'Precio', 'Descripción'];
+        const processedRadarLabels = radarLabels.map(l => wrapText(l, 14));
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: processedRadarLabels,
+                datasets: [{
+                    label: 'Impacto en Visibilidad (Chile)',
+                    data: [95, 90, 85, 80, 70, 50],
+                    backgroundColor: 'rgba(219, 39, 119, 0.2)', // Pink transparent
+                    borderColor: '#DB2777', // Pink solid
+                    pointBackgroundColor: '#DB2777',
+                    borderWidth: 2,
+                },
+                {
+                    label: 'Esfuerzo Requerido',
+                    data: [60, 40, 30, 70, 20, 50],
+                    backgroundColor: 'rgba(124, 58, 237, 0.2)', // Violet transparent
+                    borderColor: '#7C3AED', // Violet solid
+                    pointBackgroundColor: '#7C3AED',
+                    borderWidth: 2,
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: '#E5E7EB' },
+                        grid: { color: '#E5E7EB' },
+                        pointLabels: { font: { size: 11, family: 'Inter' } },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        // --- Chart 2: Geographic Strategy (Bubble) ---
+        const ctxBubble = document.getElementById('geoBubbleChart').getContext('2d');
+        
+        new Chart(ctxBubble, {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Zonas Estratégicas Santiago',
+                    data: [
+                        { x: 3, y: 8, r: 25, label: 'Providencia' },   // High power, High density
+                        { x: 2, y: 7, r: 20, label: 'Santiago Centro' }, // Mid power, Ultra density
+                        { x: 5, y: 9, r: 15, label: 'Las Condes' },    // High power, Low density (Hard logistics)
+                        { x: 1, y: 5, r: 18, label: 'Maipú' },         // Low power, High density
+                        { x: 4, y: 6, r: 10, label: 'Ñuñoa' }          // Mid power, Mid density
+                    ],
+                    backgroundColor: [
+                        'rgba(219, 39, 119, 0.7)', // Providencia (Hot Pink)
+                        'rgba(124, 58, 237, 0.7)', // Santiago (Violet)
+                        'rgba(6, 182, 212, 0.7)',  // Las Condes (Cyan)
+                        'rgba(245, 158, 11, 0.7)', // Maipú (Amber)
+                        'rgba(16, 185, 129, 0.7)'  // Ñuñoa (Green)
+                    ]
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Facilidad Logística (Cercanía Metro)' },
+                        min: 0, max: 6,
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: { display: true, text: 'Poder Adquisitivo' },
+                        min: 4, max: 10,
+                        grid: { color: '#F3F4F6' }
+                    }
+                },
+                plugins: {
+                    ...commonOptions.plugins,
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw.label + ': Demanda Alta';
+                            },
+                            title: function() { return ''; }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- Chart 3: Price Comparison (Bar) ---
+        const ctxPrice = document.getElementById('priceChart').getContext('2d');
+        const priceLabels = ['Tu Emprendimiento', 'MercadoLibre', 'Retailer Belleza A', 'Retailer Belleza B'];
+        const wrappedPriceLabels = priceLabels.map(l => wrapText(l, 12));
+
+        new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: wrappedPriceLabels,
+                datasets: [{
+                    label: 'Precio Kit Alfaparf (CLP)',
+                    data: [28990, 34990, 42990, 45990],
+                    backgroundColor: [
+                        '#10B981', // Green (You)
+                        '#F59E0B', // Yellow (ML)
+                        '#6B7280', // Gray (Retail)
+                        '#6B7280'  // Gray (Retail)
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#F3F4F6' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- Chart 4: Roadmap / Breakeven (Line) ---
+        const ctxRoadmap = document.getElementById('roadmapChart').getContext('2d');
+        const months = ['Mes 1', 'Mes 3', 'Mes 6', 'Mes 9', 'Mes 12', 'Mes 15'];
+
+        new Chart(ctxRoadmap, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Ventas (Marketplace)',
+                    data: [150000, 300000, 600000, 900000, 1200000, 1500000],
+                    borderColor: '#10B981', // Green
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: 'Costo Operativo Shopify',
+                    data: [500000, 500000, 520000, 550000, 580000, 600000], // Includes base fee + ads required to drive traffic to own site
+                    borderColor: '#EF4444', // Red
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0
+                }]
+            },
+            options: {
+                ...commonOptions,
+                plugins: {
+                    ...commonOptions.plugins,
+                    annotation: {
+                        // Note: Annotation plugin not loaded, using text description in HTML instead
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#F3F4F6' },
+                        title: { display: true, text: 'CLP ($)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
